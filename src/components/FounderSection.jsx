@@ -1,4 +1,5 @@
 import { Quote } from 'lucide-react';
+import ashokSirImage from '../assets/images/staff/ashok-sir.webp';
 
 const FounderSection = () => {
     return (
@@ -9,7 +10,7 @@ const FounderSection = () => {
                     <div className="relative">
                         <div className="relative rounded-lg overflow-hidden shadow-2xl">
                             <img
-                                src="https://placehold.co/600x700/1e3a8a/ffffff?text=Mr.+Ashok+Singh"
+                                src={ashokSirImage}
                                 alt="Mr. Ashok Singh - Founder"
                                 className="w-full h-auto object-cover"
                             />

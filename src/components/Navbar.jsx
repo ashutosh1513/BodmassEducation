@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
+import logo from '../assets/images/logo/logo1.webp';
 
 const Navbar = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -46,9 +47,9 @@ const Navbar = () => {
             <div className="container mx-auto px-4">
                 <div className="flex items-center justify-between h-16">
                     {/* Logo */}
-                    <div className="flex items-center">
-                        <span className="text-2xl font-bold text-primary">Bodmas</span>
-                        <span className="text-2xl font-bold text-secondary ml-1">Education</span>
+                    <div className="flex items-center gap-3">
+                        <img src={logo} alt="Bodmas Education Logo" className="h-10 w-auto" />
+            
                     </div>
 
                     {/* Desktop Menu */}
