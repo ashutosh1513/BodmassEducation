@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
+import { Youtube } from 'lucide-react';
 
-const CountdownTimer = ({ targetDate = '2025-12-13T00:00:00' }) => {
+const CountdownTimer = ({ targetDate = '2025-12-13T16:01:14' }) => {
     const calculateTimeLeft = () => {
         const difference = +new Date(targetDate) - +new Date();
         let timeLeft = {};
@@ -29,33 +30,49 @@ const CountdownTimer = ({ targetDate = '2025-12-13T00:00:00' }) => {
         return () => clearInterval(timer);
     }, [targetDate]);
 
-    const timeUnits = [
-        { label: 'Days', value: timeLeft.days },
-        { label: 'Hours', value: timeLeft.hours },
-        { label: 'Minutes', value: timeLeft.minutes },
-        { label: 'Seconds', value: timeLeft.seconds }
+    const webinarCategories = [
+        { name: 'Bodmas Medical', color: 'text-red-500', borderColor: 'border-red-200', bgHover: 'hover:bg-red-50' },
+        { name: 'Law & Management', color: 'text-blue-500', borderColor: 'border-blue-200', bgHover: 'hover:bg-blue-50' },
+        { name: 'Engineering', color: 'text-orange-500', borderColor: 'border-orange-200', bgHover: 'hover:bg-orange-50' },
+        { name: 'Global Education', color: 'text-purple-500', borderColor: 'border-purple-200', bgHover: 'hover:bg-purple-50' }
     ];
 
     return (
-        <div className="bg-secondary py-6">
+        <div className="bg-gray-50 py-8">
             <div className="container mx-auto px-4">
-                <div className="text-center mb-4">
-                    <h2 className="text-white text-2xl md:text-3xl font-bold">
-                        🔥 Law & Management Admissions Starting Soon!
+                <div className="text-center">
+                    {/* Title */}
+                    <h2 className="text-3xl font-bold text-gray-900 mb-4">
+                        Join Free Live Webinar
                     </h2>
-                    <p className="text-white/90 text-lg">13th December 2025</p>
-                </div>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-                    {timeUnits.map((unit, index) => (
-                        <div key={index} className="bg-white rounded-lg p-4 shadow-lg">
-                            <div className="text-4xl md:text-5xl font-bold text-primary text-center">
-                                {String(unit.value).padStart(2, '0')}
-                            </div>
-                            <div className="text-gray-600 text-center mt-2 font-semibold uppercase text-sm">
-                                {unit.label}
-                            </div>
-                        </div>
-                    ))}
+
+                    {/* Date and Topic */}
+                    <div className="flex items-center justify-center gap-2 mb-2">
+                        <Youtube className="w-6 h-6 text-red-600" />
+                        <p className="text-lg font-semibold text-gray-800">
+                            13 dec 2025 : Law & Management
+                        </p>
+                    </div>
+
+                    {/* Countdown Timer */}
+                    <div className="text-3xl font-bold text-red-600 mb-8">
+                        {timeLeft.days}d {timeLeft.hours}h {timeLeft.minutes}m {timeLeft.seconds}s
+                    </div>
+
+                    {/* Webinar Category Buttons */}
+                    <div className="flex flex-wrap items-center justify-center gap-4 max-w-4xl mx-auto">
+                        {webinarCategories.map((category, index) => (
+                            <button
+                                key={index}
+                                className={`flex items-center gap-2 px-6 py-3 bg-white border-2 ${category.borderColor} rounded-lg ${category.bgHover} transition-all duration-200 shadow-sm hover:shadow-md`}
+                            >
+                                <Youtube className={`w-5 h-5 ${category.color}`} />
+                                <span className={`font-semibold ${category.color}`}>
+                                    {category.name}
+                                </span>
+                            </button>
+                        ))}
+                    </div>
                 </div>
             </div>
         </div>
