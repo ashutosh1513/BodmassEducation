@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import heroImage1 from '../assets/images/scrollbar-header/hero--1.svg';
 import heroImage2 from '../assets/images/scrollbar-header/hero--2.svg';
 import heroImage3 from '../assets/images/scrollbar-header/hero--3.svg';
@@ -18,16 +19,24 @@ const HeroSection = () => {
         }
     ];
 
+    const nextSlide = () => {
+        setCurrentSlide((prev) => (prev + 1) % slides.length);
+    };
+
+    const prevSlide = () => {
+        setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+    };
+
     useEffect(() => {
         const timer = setInterval(() => {
-            setCurrentSlide((prev) => (prev + 1) % slides.length);
+            nextSlide();
         }, 5000);
 
         return () => clearInterval(timer);
     }, [slides.length]);
 
     return (
-        <div className="relative h-[300px] overflow-hidden bg-gray-100">
+        <div className="relative h-[320px] overflow-hidden bg-gray-100">
             {slides.map((slide, index) => (
                 <div
                     key={index}
@@ -41,6 +50,21 @@ const HeroSection = () => {
                     />
                 </div>
             ))}
+
+            {/* Navigation Buttons */}
+            <button
+                onClick={prevSlide}
+                className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-all cursor-pointer"
+            >
+                <ChevronLeft className="w-6 h-6 text-gray-800" />
+            </button>
+
+            <button
+                onClick={nextSlide}
+                className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-all cursor-pointer"
+            >
+                <ChevronRight className="w-6 h-6 text-gray-800" />
+            </button>
 
             {/* Slide Indicators */}
             <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2">

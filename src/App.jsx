@@ -26,12 +26,8 @@ function App() {
       <NewsTicker />
 
       {/* Phase 3: Information Feeds */}
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <NotificationDashboard />
-          <AboutSection />
-        </div>
-      </div>
+      <NotificationDashboard />
+      <AboutSection />
 
       <InfoSection />
 
