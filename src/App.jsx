@@ -11,6 +11,7 @@ import InfoSection from './components/InfoSection'
 import PricingSection from './components/PricingSection'
 import FounderSection from './components/FounderSection'
 import BlogSection from './components/BlogSection'
+import MapSection from './components/MapSection'
 import Footer from './components/Footer'
 
 function App() {
@@ -37,6 +38,7 @@ function App() {
       {/* Phase 5: Trust Builders & Footer */}
       <FounderSection />
       <BlogSection />
+      <MapSection />
       <Footer />
 
       {/* Floating Widgets */}
