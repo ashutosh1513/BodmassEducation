@@ -47,9 +47,12 @@ const Navbar = () => {
             <div className="container mx-auto px-4">
                 <div className="flex items-center justify-between h-16">
                     {/* Logo */}
-                    <div className="flex items-center gap-3">
-                        <img src={logo} alt="Bodmas Education Logo" className="h-10 w-auto" />
-            
+                    <div className="flex items-center gap-2 md:gap-3">
+                        <img src={logo} alt="Bodmas Education Logo" className="h-8 md:h-10 w-auto" />
+                        <div className="flex items-center">
+                            <span className="text-lg md:text-2xl font-bold text-primary">Bodmas</span>
+                            <span className="text-lg md:text-2xl font-bold text-secondary ml-1">Education</span>
+                        </div>
                     </div>
 
                     {/* Desktop Menu */}
@@ -101,8 +104,9 @@ const Navbar = () => {
 
                     {/* Mobile Menu Button */}
                     <button
-                        className="lg:hidden text-primary"
+                        className="lg:hidden text-primary p-2 min-h-[44px] min-w-[44px] flex items-center justify-center"
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                        aria-label="Toggle menu"
                     >
                         {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
                     </button>
@@ -110,13 +114,14 @@ const Navbar = () => {
 
                 {/* Mobile Menu */}
                 {isMobileMenuOpen && (
-                    <div className="lg:hidden pb-4">
-                        <div className="flex flex-col space-y-2">
+                    <div className="lg:hidden pb-4 pt-2">
+                        <div className="flex flex-col space-y-1">
                             {navItems.map((item, index) => (
                                 <a
                                     key={index}
                                     href={item.href}
-                                    className="px-4 py-2 text-gray-700 hover:bg-primary-light hover:text-white rounded transition-colors cursor-pointer"
+                                    className="px-4 py-3 text-gray-700 hover:bg-primary hover:text-white rounded transition-colors cursor-pointer min-h-[44px] flex items-center"
+                                    onClick={() => setIsMobileMenuOpen(false)}
                                 >
                                     {item.label}
                                 </a>

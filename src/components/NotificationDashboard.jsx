@@ -25,16 +25,16 @@ const NotificationDashboard = () => {
     ];
 
     return (
-        <div className="bg-white py-8">
+        <div className="bg-white py-6 md:py-8">
             <div className="container mx-auto px-4">
-                <div className="flex justify-between items-center mb-6">
-                    <h2 className="text-2xl font-bold text-gray-900">Latest Notifications</h2>
-                    <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2 rounded-lg transition-colors flex items-center gap-2">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <h2 className="text-xl md:text-2xl font-bold text-gray-900">Latest Notifications</h2>
+                    <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 md:px-6 py-2.5 rounded-lg transition-colors flex items-center gap-2 text-sm md:text-base min-h-[44px] whitespace-nowrap">
                         View All →
                     </button>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {notifications.map((notification) => (
                         <div
                             key={notification.id}
@@ -47,12 +47,12 @@ const NotificationDashboard = () => {
                                 </h3>
                             </div>
 
-                            <div className="flex gap-2">
-                                <button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded transition-colors flex items-center justify-center gap-2 text-sm">
+                            <div className="flex flex-col sm:flex-row gap-2">
+                                <button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded transition-colors flex items-center justify-center gap-2 text-sm min-h-[44px]">
                                     <Download className="w-4 h-4" />
                                     Download
                                 </button>
-                                <button className="flex-1 bg-white hover:bg-gray-50 text-blue-600 font-semibold py-2 px-4 rounded border border-blue-600 transition-colors flex items-center justify-center gap-2 text-sm">
+                                <button className="flex-1 bg-white hover:bg-gray-50 text-blue-600 font-semibold py-2.5 px-4 rounded border border-blue-600 transition-colors flex items-center justify-center gap-2 text-sm min-h-[44px]">
                                     <Eye className="w-4 h-4" />
                                     View
                                 </button>
