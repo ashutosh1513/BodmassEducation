@@ -1,0 +1,77 @@
+className = "relative group"
+onMouseEnter = {() => item.megaMenu && setActiveMegaMenu(item.label)}
+onMouseLeave = {() => setActiveMegaMenu(null)}
+                            >
+    <a
+        href={item.href}
+        className="px-4 py-2 text-gray-700 hover:text-primary font-medium transition-colors flex items-center gap-1 cursor-pointer"
+    >
+        {item.label}
+        {item.dropdown && <ChevronDown className="w-4 h-4" />}
+    </a>
+
+{/* Mega Menu for Medical */ }
+{
+    item.megaMenu && activeMegaMenu === item.label && (
+        <div className="absolute left-0 top-full mt-2 bg-white shadow-2xl rounded-lg p-6 w-[500px] border border-gray-100">
+            <div className="grid grid-cols-2 gap-6">
+                {item.megaMenu.map((section, sIndex) => (
+                    <div key={sIndex}>
+                        <h3 className="font-bold text-primary mb-3 text-sm uppercase">
+                            {section.title}
+                        </h3>
+                        <ul className="space-y-2">
+                            {section.items.map((subItem, subIndex) => (
+                                <li key={subIndex}>
+                                    <a
+                                        href="#"
+                                        className="text-gray-600 hover:text-secondary hover:pl-2 transition-all cursor-pointer block"
+                                    >
+                                        {subItem}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+        </div>
+    )
+}
+                            </div >
+                        ))}
+                    </div >
+
+    {/* Mobile Menu Button */ }
+    < button
+className = "lg:hidden text-primary"
+onClick = {() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                    >
+    { isMobileMenuOpen?<X className = "w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                    </button >
+                </div >
+
+    {/* Mobile Menu */ }
+{
+    isMobileMenuOpen && (
+        <div className="lg:hidden pb-4">
+            <div className="flex flex-col space-y-2">
+                {navItems.map((item, index) => (
+                    <a
+                        key={index}
+                        href={item.href}
+                        className="px-4 py-2 text-gray-700 hover:bg-primary-light hover:text-white rounded transition-colors cursor-pointer"
+                    >
+                        {item.label}
+                    </a>
+                ))}
+            </div>
+        </div>
+    )
+}
+            </div >
+        </nav >
+    );
+};
+
+export default Navbar;
